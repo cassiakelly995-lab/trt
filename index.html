@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peticionar no TRT-2 em 1 Minuto</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #F7F8FA; --white: #ffffff; --text: #111827; --muted: #6B7280; --border: #E5E7EB;
+  --green: #16A34A; --green-bg: #F0FDF4; --green-border: #BBF7D0;
+  --blue: #1D4ED8; --blue-bg: #EFF6FF; --blue-border: #BFDBFE;
+  --amber: #B45309; --amber-bg: #FFFBEB; --amber-border: #FDE68A;
+  --red: #DC2626; --red-bg: #FEF2F2; --red-border: #FECACA;
+  --shadow: 0 1px 4px rgba(0,0,0,0.07),0 4px 16px rgba(0,0,0,0.05);
+  --shadow-h: 0 4px 12px rgba(0,0,0,0.1),0 12px 32px rgba(0,0,0,0.08);
+}
+body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding-bottom:80px; }
+
+.topbar { background:var(--text); color:white; text-align:center; padding:11px 20px; font-size:13px; font-weight:500; }
+.topbar a { color:#60A5FA; text-decoration:none; margin-left:10px; font-weight:700; }
+
+.hero { background:var(--white); border-bottom:1px solid var(--border); padding:44px 20px 36px; text-align:center; }
+.hero-label { display:inline-flex; align-items:center; gap:6px; background:var(--green-bg); color:var(--green); border:1px solid var(--green-border); font-size:12px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; padding:5px 14px; border-radius:100px; margin-bottom:18px; }
+.hero h1 { font-size:clamp(1.8rem,5vw,2.8rem); font-weight:800; line-height:1.15; margin-bottom:10px; }
+.hero h1 em { font-style:normal; color:var(--blue); }
+.hero p { font-size:.95rem; color:var(--muted); max-width:440px; margin:0 auto 28px; line-height:1.7; }
+.roles { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.role-btn { padding:14px 26px; border-radius:14px; border:2px solid var(--border); background:var(--white); font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:all .18s; color:var(--text); box-shadow:var(--shadow); }
+.role-btn:hover { box-shadow:var(--shadow-h); transform:translateY(-2px); }
+.role-btn .e { font-size:20px; display:block; margin-bottom:4px; }
+.role-btn .sub { font-size:11px; font-weight:500; color:var(--muted); }
+.role-btn.ar { background:var(--green-bg); border-color:var(--green); color:var(--green); }
+.role-btn.ab { background:var(--blue-bg); border-color:var(--blue); color:var(--blue); }
+
+.main { max-width:720px; margin:0 auto; padding:28px 16px 20px; }
+
+.view { display:none; }
+.view.on { display:block; animation:pop .3s ease; }
+@keyframes pop { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.phase { display:flex; align-items:center; gap:10px; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin:28px 0 12px; }
+.phase::after { content:''; flex:1; height:1px; background:var(--border); }
+
+.step { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:18px 20px; margin-bottom:9px; box-shadow:var(--shadow); display:flex; gap:14px; align-items:flex-start; transition:box-shadow .18s,transform .18s; }
+.step:hover { box-shadow:var(--shadow-h); transform:translateY(-1px); }
+.sn { width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800; flex-shrink:0; }
+.g { background:var(--green-bg); color:var(--green); }
+.b { background:var(--blue-bg); color:var(--blue); }
+.a { background:var(--amber-bg); color:var(--amber); }
+.r { background:var(--red-bg); color:var(--red); }
+.sc { flex:1; }
+.st { font-size:14.5px; font-weight:700; margin-bottom:5px; }
+.sd { font-size:13px; color:var(--muted); line-height:1.7; }
+.sd strong { color:var(--text); font-weight:600; }
+.sd br+br { display:block; margin-top:3px; }
+
+.box { border-radius:10px; padding:10px 14px; margin-top:10px; font-size:12.5px; line-height:1.65; display:flex; gap:9px; }
+.box i { flex-shrink:0; margin-top:1px; }
+.tip  { background:var(--amber-bg); border:1px solid var(--amber-border); color:var(--amber); }
+.warn { background:var(--red-bg);   border:1px solid var(--red-border);   color:var(--red); }
+.ok   { background:var(--green-bg); border:1px solid var(--green-border); color:var(--green); }
+.info { background:var(--blue-bg);  border:1px solid var(--blue-border);  color:var(--blue); }
+
+.abtn { display:inline-flex; align-items:center; gap:7px; margin-top:10px; padding:8px 16px; border-radius:9px; font-size:13px; font-weight:700; text-decoration:none; transition:all .15s; }
+.abtn.g { background:var(--green); color:white; }
+.abtn.b { background:var(--blue); color:white; }
+.abtn:hover { opacity:.88; transform:translateY(-1px); }
+
+/* PRAZOS */
+.pz { display:flex; flex-direction:column; gap:7px; margin-top:4px; }
+.prow { display:flex; align-items:center; justify-content:space-between; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:11px 15px; gap:12px; box-shadow:var(--shadow); }
+.pname { font-size:13.5px; font-weight:700; }
+.psub  { font-size:11.5px; color:var(--muted); margin-top:2px; }
+.pbadge { font-size:12.5px; font-weight:800; padding:5px 12px; border-radius:9px; white-space:nowrap; flex-shrink:0; }
+
+/* LINKS */
+.lg { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:9px; margin-top:14px; }
+.lc { background:var(--white); border:1px solid var(--border); border-radius:13px; padding:14px; text-decoration:none; color:var(--text); box-shadow:var(--shadow); transition:all .18s; display:flex; gap:11px; align-items:center; }
+.lc:hover { box-shadow:var(--shadow-h); transform:translateY(-2px); border-color:var(--blue); }
+.li { font-size:22px; flex-shrink:0; }
+.ln { font-size:13px; font-weight:700; display:block; margin-bottom:1px; }
+.lu { font-size:11px; color:var(--muted); }
+
+/* CHECKLIST */
+.pp { margin-bottom:18px; }
+.pt { font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin-bottom:9px; display:flex; align-items:center; gap:8px; }
+.pt::after { content:''; flex:1; height:1px; background:var(--border); }
+.ci { display:flex; align-items:center; gap:12px; padding:12px 15px; background:var(--white); border:1px solid var(--border); border-radius:11px; margin-bottom:6px; cursor:pointer; transition:all .15s; font-size:13.5px; font-weight:500; box-shadow:var(--shadow); user-select:none; }
+.ci:hover { border-color:var(--green); background:var(--green-bg); }
+.ci.done { background:var(--green-bg); border-color:var(--green-border); color:var(--green); text-decoration:line-through; opacity:.7; }
+.cb { width:21px; height:21px; border-radius:6px; border:2px solid var(--border); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; transition:all .15s; }
+.ci.done .cb { background:var(--green); border-color:var(--green); color:white; }
+
+.pw { margin-bottom:20px; }
+.pb { height:8px; background:var(--border); border-radius:100px; overflow:hidden; margin-bottom:5px; }
+.pf { height:100%; background:var(--green); border-radius:100px; transition:width .35s ease; }
+.pt2 { font-size:12px; color:var(--muted); font-weight:600; text-align:right; }
+
+.dm { display:none; background:var(--green-bg); border:2px solid var(--green-border); border-radius:14px; padding:22px; text-align:center; margin-top:14px; }
+.dm .big { font-size:2.5rem; margin-bottom:7px; }
+.dm h3 { font-size:17px; font-weight:800; color:var(--green); margin-bottom:5px; }
+.dm p { font-size:13px; color:#166534; }
+
+/* START */
+.start-cta { text-align:center; padding:52px 0 0; }
+.start-cta .emoji { font-size:3.5rem; margin-bottom:14px; }
+.start-cta h2 { font-size:1.15rem; font-weight:700; margin-bottom:7px; }
+.start-cta p { color:var(--muted); font-size:13.5px; }
+
+/* BOTTOM NAV */
+.bnav { position:fixed; bottom:0; left:0; right:0; background:white; border-top:1px solid var(--border); display:flex; justify-content:center; gap:2px; padding:8px 10px 14px; z-index:100; box-shadow:0 -4px 20px rgba(0,0,0,0.08); }
+.nb { flex:1; max-width:105px; padding:7px 4px; border:none; background:transparent; border-radius:10px; font-family:'Plus Jakarta Sans',sans-serif; font-size:10.5px; font-weight:700; color:var(--muted); cursor:pointer; transition:all .15s; display:flex; flex-direction:column; align-items:center; gap:3px; }
+.ni { font-size:19px; }
+.nb:hover { background:var(--bg); color:var(--text); }
+.nb.on { background:var(--blue-bg); color:var(--blue); }
+</style>
+</head>
+<body>
+
+<div class="topbar">TRT-2 São Paulo · Portal oficial <a href="https://pje.trt2.jus.br" target="_blank">→ Abrir PJe agora</a></div>
+
+<div class="hero">
+  <div class="hero-label">⚖️ TRT-2 · São Paulo · 2026</div>
+  <h1>Peticione na<br><em>Vara do Trabalho</em><br>em 1 minuto</h1>
+  <p>Escolha seu papel. Siga os passos. Simples assim.</p>
+  <div class="roles">
+    <button class="role-btn" id="br" onclick="setRole('r')">
+      <span class="e">👷</span>Sou o Trabalhador
+      <span class="sub">Reclamante</span>
+    </button>
+    <button class="role-btn" id="bb" onclick="setRole('b')">
+      <span class="e">🏢</span>Sou a Empresa
+      <span class="sub">Reclamada</span>
+    </button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- START -->
+<div class="view on" id="v-start">
+  <div class="start-cta">
+    <div class="emoji">☝️</div>
+    <h2>Selecione seu papel acima</h2>
+    <p>O guia muda conforme você é trabalhador ou empresa.</p>
+  </div>
+</div>
+
+<!-- RECLAMANTE -->
+<div class="view" id="v-r">
+
+  <div class="phase">🔐 Antes de começar</div>
+
+  <div class="step">
+    <div class="sn g">1</div>
+    <div class="sc">
+      <div class="st">Certificado digital ou conta GOV.BR</div>
+      <div class="sd">
+        <strong>Com advogado:</strong> e-CPF A1 ou A3 (token/arquivo).<br>
+        <strong>Sem advogado:</strong> conta GOV.BR nível prata ou ouro — gratuita.
+      </div>
+      <div class="box tip"><i>💡</i><span>Sem advogado? A <strong>Atermação Online</strong> faz a petição por você no balcão virtual.</span></div>
+      <a class="abtn g" href="https://ww2.trt2.jus.br/servicos/acesso-online/atermacao-online/page" target="_blank">→ Atermação Online</a>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn a">!</div>
+    <div class="sc">
+      <div class="st">Descubra a Vara certa — obrigatório</div>
+      <div class="sd">A vara é do <strong>local onde você trabalhava</strong>, não da empresa nem da sua casa.</div>
+      <a class="abtn g" href="https://aplicacoes8.trt2.jus.br/sis/competenciaTerritorial" target="_blank">→ Verificar qual Vara</a>
+    </div>
+  </div>
+
+  <div class="phase">📁 Documentos — separe em PDF</div>
+
+  <div class="step">
+    <div class="sn g">2</div>
+    <div class="sc">
+      <div class="st">O que você precisa juntar</div>
+      <div class="sd">
+        ✅ CTPS (páginas do contrato + saída)<br>
+        ✅ Holerites / contracheques<br>
+        ✅ Termo de rescisão (TRCT)<br>
+        ✅ Extrato FGTS (app Caixa Tem)<br>
+        ✅ Cartão ponto (se tiver)<br>
+        ✅ Procuração do advogado
+      </div>
+      <div class="box tip"><i>💡</i><span>Cada arquivo: <strong>máx. 1,5 MB</strong> em <strong>PDF/A</strong>. Converta grátis em <strong>pdf24.org</strong>.</span></div>
+    </div>
+  </div>
+
+  <div class="phase">⚖️ Peticionando no PJe</div>
+
+  <div class="step">
+    <div class="sn g">3</div>
+    <div class="sc">
+      <div class="st">Crie o processo</div>
+      <div class="sd">
+        1. Acesse <strong>pje.trt2.jus.br</strong> com certificado<br>
+        2. Menu: <strong>Processo → Novo Processo</strong><br>
+        3. Classe: <strong>Reclamação Trabalhista</strong><br>
+        4. Rito: <strong>Ordinário</strong> (ou Sumaríssimo se valor ≤ R$ 56.240)<br>
+        5. Polo ativo: você | Polo passivo: a empresa
+      </div>
+      <a class="abtn g" href="https://pje.trt2.jus.br" target="_blank">→ Abrir PJe</a>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn g">4</div>
+    <div class="sc">
+      <div class="st">Escreva a petição inicial</div>
+      <div class="sd">
+        ① <strong>Fatos</strong> — o que aconteceu (claro e cronológico)<br>
+        ② <strong>Pedidos</strong> — o que você quer, com <strong>valor em R$ para cada um</strong><br>
+        ③ <strong>Valor da causa</strong> — soma de todos os pedidos
+      </div>
+      <div class="box warn"><i>🚨</i><span>Pedido sem valor = processo extinto. <strong>Todo pedido precisa de um valor em R$.</strong></span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn g">5</div>
+    <div class="sc">
+      <div class="st">Junte os docs, assine e envie</div>
+      <div class="sd">Aba <strong>Documentos</strong> → faça upload → <strong>Assinar</strong> (PIN do certificado) → <strong>Enviar</strong>.</div>
+      <div class="box ok"><i>✅</i><span>O sistema exibe o <strong>número do processo</strong>. Anote e baixe o recibo de protocolo.</span></div>
+    </div>
+  </div>
+
+  <div class="phase">⏰ Atenção ao prazo</div>
+
+  <div class="step">
+    <div class="sn a">!</div>
+    <div class="sc">
+      <div class="st">Prescrição — não perca o prazo</div>
+      <div class="sd">
+        ⏱ <strong>2 anos</strong> após a saída da empresa para ajuizar<br>
+        📅 Recupera créditos dos <strong>últimos 5 anos</strong>
+      </div>
+      <div class="box warn"><i>🚨</i><span>Passados 2 anos da demissão, o direito prescreve. <strong>Ajuíze logo.</strong></span></div>
+    </div>
+  </div>
+
+</div><!-- /v-r -->
+
+<!-- RECLAMADA -->
+<div class="view" id="v-b">
+
+  <div class="phase">📬 Recebi a notificação</div>
+
+  <div class="step">
+    <div class="sn b">1</div>
+    <div class="sc">
+      <div class="st">Acesse o PJe imediatamente</div>
+      <div class="sd">Ao receber o AR dos Correios, acesse o PJe e baixe toda a petição inicial + documentos do reclamante.</div>
+      <div class="box warn"><i>🚨</i><span>O prazo conta da <strong>data de juntada do AR nos autos</strong>, não da entrega. Monitore o DJe.</span></div>
+      <a class="abtn b" href="https://pje.trt2.jus.br" target="_blank">→ Abrir PJe</a>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn b">2</div>
+    <div class="sc">
+      <div class="st">Assine alerta no Diário Eletrônico</div>
+      <div class="sd">Receba e-mail automático quando seu processo for publicado. Não perca nenhum prazo.</div>
+      <a class="abtn b" href="https://ww2.trt2.jus.br/servicos/acesso-online/diario-oficial" target="_blank">→ Assinar DJe</a>
+    </div>
+  </div>
+
+  <div class="phase">🛡️ Construa a contestação</div>
+
+  <div class="step">
+    <div class="sn b">3</div>
+    <div class="sc">
+      <div class="st">Estrutura obrigatória</div>
+      <div class="sd">
+        ① <strong>Preliminares</strong> — incompetência, ilegitimidade (se houver)<br>
+        ② <strong>Prescrição bienal e quinquenal</strong> — alegue sempre!<br>
+        ③ <strong>Mérito</strong> — impugne cada pedido com fundamento específico<br>
+        ④ <strong>Impugnação dos cálculos</strong> — se o valor estiver errado<br>
+        ⑤ <strong>Pedido de absolvição total</strong>
+      </div>
+      <div class="box warn"><i>🚨</i><span>Não alegar prescrição na contestação = <strong>perda do direito para sempre.</strong></span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn b">4</div>
+    <div class="sc">
+      <div class="st">Documentos da defesa — junte tudo de uma vez</div>
+      <div class="sd">
+        ✅ Contrato de trabalho assinado<br>
+        ✅ Todos os contracheques do período<br>
+        ✅ Espelho de ponto assinado pelo empregado<br>
+        ✅ Guias FGTS recolhidas<br>
+        ✅ TRCT + aviso prévio assinado<br>
+        ✅ Exames médicos (admissional e demissional)<br>
+        ✅ ACT/CCT aplicável
+      </div>
+      <div class="box tip"><i>💡</i><span>Documentos não juntados na contestação <strong>não podem ser apresentados depois.</strong></span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="sn b">5</div>
+    <div class="sc">
+      <div class="st">Protocole e leve o preposto</div>
+      <div class="sd">No PJe: <strong>Petição Intercorrente → Contestação</strong>. Assine e envie.<br><br>
+      <strong>Preposto na audiência:</strong> carta de preposição + RG. Precisa conhecer os fatos.</div>
+      <div class="box warn"><i>🚨</i><span>Ausência do preposto = <strong>confissão ficta = derrota automática.</strong> Nunca falte.</span></div>
+    </div>
+  </div>
+
+  <div class="phase">⏰ Prazos da reclamada</div>
+
+  <div class="pz">
+    <div class="prow"><div><div class="pname">Contestação</div><div class="psub">Pode protocolar antes no PJe</div></div><div class="pbadge" style="background:var(--blue-bg);color:var(--blue);">Na audiência</div></div>
+    <div class="prow"><div><div class="pname">Recurso Ordinário</div><div class="psub">Da publicação da sentença no DJe</div></div><div class="pbadge" style="background:var(--red-bg);color:var(--red);">8 dias úteis</div></div>
+    <div class="prow"><div><div class="pname">Embargos de Declaração</div><div class="psub">Interrompe o prazo do recurso</div></div><div class="pbadge" style="background:var(--amber-bg);color:var(--amber);">5 dias úteis</div></div>
+    <div class="prow"><div><div class="pname">Embargos à Execução</div><div class="psub">Após penhora — exige garantia do juízo</div></div><div class="pbadge" style="background:var(--red-bg);color:var(--red);">5 dias úteis</div></div>
+    <div class="prow"><div><div class="pname">Pagar na execução</div><div class="psub">Após notificação, antes da penhora</div></div><div class="pbadge" style="background:var(--red-bg);color:var(--red);">48 horas</div></div>
+  </div>
+
+</div><!-- /v-b -->
+
+<!-- LINKS -->
+<div class="view" id="v-links">
+  <div class="phase">🔗 Links oficiais</div>
+  <div class="lg">
+    <a class="lc" href="https://pje.trt2.jus.br" target="_blank"><span class="li">⚖️</span><div><span class="ln">PJe TRT-2</span><span class="lu">pje.trt2.jus.br</span></div></a>
+    <a class="lc" href="https://ww2.trt2.jus.br/servicos/acesso-online/atermacao-online/page" target="_blank"><span class="li">📝</span><div><span class="ln">Atermação Online</span><span class="lu">Sem advogado</span></div></a>
+    <a class="lc" href="https://aplicacoes8.trt2.jus.br/sis/competenciaTerritorial" target="_blank"><span class="li">📍</span><div><span class="ln">Qual Vara?</span><span class="lu">Competência Territorial</span></div></a>
+    <a class="lc" href="https://ww2.trt2.jus.br/servicos/consultas/tabelas-praticas" target="_blank"><span class="li">🧮</span><div><span class="ln">Tabelas Práticas</span><span class="lu">Correção · Juros</span></div></a>
+    <a class="lc" href="https://ww2.trt2.jus.br/servicos/guias/guia-de-deposito" target="_blank"><span class="li">💰</span><div><span class="ln">Guia de Depósito</span><span class="lu">Pagamentos em juízo</span></div></a>
+    <a class="lc" href="https://jurisprudencia.jt.jus.br" target="_blank"><span class="li">🔍</span><div><span class="ln">FALCÃO</span><span class="lu">Jurisprudência nacional</span></div></a>
+    <a class="lc" href="https://ww2.trt2.jus.br/servicos/acesso-online/diario-oficial" target="_blank"><span class="li">📰</span><div><span class="ln">DJe TRT-2</span><span class="lu">Diário Eletrônico</span></div></a>
+    <a class="lc" href="https://ww2.trt2.jus.br/contato/balcao-virtual" target="_blank"><span class="li">💬</span><div><span class="ln">Balcão Virtual</span><span class="lu">Atendimento online</span></div></a>
+    <a class="lc" href="https://www.tst.jus.br/certidao" target="_blank"><span class="li">✅</span><div><span class="ln">CNDT</span><span class="lu">Certidão negativa TST</span></div></a>
+    <a class="lc" href="https://ww2.trt2.jus.br/servicos/certidoes/certidao-de-acao-trabalhista" target="_blank"><span class="li">📄</span><div><span class="ln">Certidão Trabalhista</span><span class="lu">TRT-2</span></div></a>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="view" id="v-check">
+  <div class="pw">
+    <div class="pb"><div class="pf" id="pf" style="width:0%"></div></div>
+    <div class="pt2" id="pt2">0 / 16 concluídos</div>
+  </div>
+
+  <div class="pp">
+    <div class="pt">🔐 Configuração técnica</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Certificado digital válido (ou GOV.BR nível prata)</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Assinador PJe instalado e rodando</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Cadastro no PJe TRT-2 ativo</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Vara do trabalho confirmada</div>
+  </div>
+
+  <div class="pp">
+    <div class="pt">📁 Documentos prontos</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>CTPS em PDF/A (máx. 1,5 MB)</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Contracheques / holerites</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Termo de Rescisão (TRCT)</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Extrato FGTS (app Caixa Tem)</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Procuração do advogado (se tiver)</div>
+  </div>
+
+  <div class="pp">
+    <div class="pt">✍️ Petição inicial</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Qualificação completa das partes</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Fatos narrados de forma clara e cronológica</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Cada pedido com valor em R$ especificado</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Valor da causa = soma de todos os pedidos</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Rito correto selecionado (Ordinário ou Sumaríssimo)</div>
+  </div>
+
+  <div class="pp">
+    <div class="pt">🚀 Envio final</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Petição revisada e assinada digitalmente</div>
+    <div class="ci" onclick="chk(this)"><div class="cb"></div>Número do processo anotado + recibo baixado</div>
+  </div>
+
+  <div class="dm" id="dm">
+    <div class="big">🎉</div>
+    <h3>Tudo certo! Pode enviar.</h3>
+    <p>Sua petição está técnica e formalmente pronta para o TRT-2.</p>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <button class="nb on" id="nb-start" onclick="nav('start')"><span class="ni">🏠</span>Início</button>
+  <button class="nb" id="nb-r" onclick="nav('r')"><span class="ni">👷</span>Trabalhador</button>
+  <button class="nb" id="nb-b" onclick="nav('b')"><span class="ni">🏢</span>Empresa</button>
+  <button class="nb" id="nb-links" onclick="nav('links')"><span class="ni">🔗</span>Links</button>
+  <button class="nb" id="nb-check" onclick="nav('check')"><span class="ni">✅</span>Checklist</button>
+</div>
+
+<script>
+const T=16;
+function setRole(r){
+  document.getElementById('br').classList.remove('ar');
+  document.getElementById('bb').classList.remove('ab');
+  if(r==='r'){document.getElementById('br').classList.add('ar');nav('r');}
+  else{document.getElementById('bb').classList.add('ab');nav('b');}
+}
+function nav(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('v-'+id).classList.add('on');
+  document.getElementById('nb-'+id).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk(el){
+  el.classList.toggle('done');
+  el.querySelector('.cb').textContent=el.classList.contains('done')?'✓':'';
+  const d=document.querySelectorAll('.ci.done').length;
+  const p=Math.round(d/T*100);
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('pt2').textContent=d+' / '+T+' concluídos';
+  document.getElementById('dm').style.display=d===T?'block':'none';
+}
+</script>
+</body>
+</html>
